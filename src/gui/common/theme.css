@@ -1,0 +1,181 @@
+.root {
+    -fx-background-color: #FAFAFA;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1F2937;
+}
+
+.app-header {
+    -fx-padding: 18 24 18 24;
+}
+
+.app-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F2937;
+}
+
+.app-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6B7280;
+}
+
+.section-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F2937;
+}
+
+.subtle-label {
+    -fx-text-fill: #6B7280;
+    -fx-font-size: 12px;
+}
+
+.error-label {
+    -fx-text-fill: #B91C1C;
+    -fx-font-size: 12px;
+}
+
+
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #ECEEF1;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(17,24,39,0.06), 12, 0, 0, 3);
+    -fx-padding: 18;
+}
+
+
+
+.button {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.primary-button {
+    -fx-background-color: #3B82F6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.primary-button:hover { -fx-background-color: #2F6FE0; }
+.primary-button:disabled { -fx-opacity: 0.5; }
+
+.secondary-button {
+    -fx-background-color: #F1F3F6;
+    -fx-text-fill: #1F2937;
+}
+.secondary-button:hover { -fx-background-color: #E5E8EC; }
+.secondary-button:disabled { -fx-opacity: 0.5; }
+
+.danger-button {
+    -fx-background-color: #FEECEC;
+    -fx-text-fill: #B91C1C;
+}
+.danger-button:hover { -fx-background-color: #FBD5D5; }
+.danger-button:disabled { -fx-opacity: 0.5; }
+
+.text-field, .combo-box, .choice-box, .text-area {
+    -fx-background-color: #F7F8FA;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-color: #E2E6EC;
+    -fx-border-width: 1;
+    -fx-padding: 7 10 7 10;
+}
+.text-field:focused, .combo-box:focused, .text-area:focused {
+    -fx-border-color: #3B82F6;
+}
+.combo-box .list-cell {
+    -fx-padding: 4 8 4 8;
+}
+
+.check-box { -fx-text-fill: #1F2937; }
+
+
+
+.terminal-combo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12 8 12;
+}
+.terminal-combo .list-cell {
+    -fx-font-size: 14px;
+    -fx-padding: 8 14 8 14;
+}
+
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #ECEEF1;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+.table-view .column-header-background {
+    -fx-background-color: #F7F8FA;
+    -fx-background-radius: 12 12 0 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #ECEEF1 transparent;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #F3F4F6 transparent;
+}
+.table-row-cell:odd {
+    -fx-background-color: #FCFCFD;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #3B82F6;
+}
+.table-row-cell:filled:selected .text {
+    -fx-fill: white;
+}
+
+.form-scroll, .form-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.form-scroll {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.harbour-cell {
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-border-color: #E2E6EC;
+    -fx-border-width: 1;
+    -fx-background-color: #FDFDFE;
+}
+.harbour-cell-dock { -fx-background-color: #EAF7EE; }
+.harbour-cell-lane { -fx-background-color: #EAF1FB; }
+.harbour-cell-turning { -fx-background-color: #F3EAFB; }
+
+.harbour-cell-regular { -fx-background-color: #22C55E; }
+.harbour-cell-regular .label { -fx-text-fill: white; }
+
+.harbour-cell-service { -fx-background-color: #3B82F6; }
+.harbour-cell-service .label { -fx-text-fill: white; }
+
+.harbour-cell-siren { -fx-background-color: #F97316; }
+.harbour-cell-siren .label { -fx-text-fill: white; }
+
+.harbour-cell-incident {
+    -fx-background-color: #7F1D1D;
+    -fx-border-color: #B91C1C;
+    -fx-border-width: 2;
+}
+.harbour-cell-incident .label { -fx-text-fill: white; }
+
+
+.harbour-cell-caught { -fx-background-color: #9CA3AF; }
+.harbour-cell-caught .label { -fx-text-fill: white; }

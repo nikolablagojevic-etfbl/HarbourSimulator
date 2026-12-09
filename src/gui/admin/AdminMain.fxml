@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.admin.AdminMainController"
+            prefWidth="960" prefHeight="620">
+    <top>
+        <VBox styleClass="app-header">
+            <Label text="Luka -- Admin panel" styleClass="app-title"/>
+            <Label text="Dodaj, izmjeni i ukloni plovila sa terminala, pa pokrenite simulaciju." styleClass="app-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" styleClass="card" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="0" right="24" bottom="24" left="24"/>
+            </BorderPane.margin>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Terminal:" styleClass="section-label"/>
+                <ComboBox fx:id="terminalCombo" styleClass="terminal-combo" prefWidth="180"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Tip plovila:" styleClass="section-label"/>
+                <ComboBox fx:id="shipTypeCombo" prefWidth="160"/>
+                <Button fx:id="addButton" text="Dodaj plovilo" styleClass="primary-button" onAction="#onAdd"/>
+            </HBox>
+
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+                <TableView fx:id="shipTable" HBox.hgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="nameColumn" text="Naziv" prefWidth="150"/>
+                        <TableColumn fx:id="imoColumn" text="IMO" prefWidth="90"/>
+                        <TableColumn fx:id="hullTypeColumn" text="Tip" prefWidth="90"/>
+                        <TableColumn fx:id="attributeColumn" text="Kapacitet" prefWidth="130"/>
+                        <TableColumn fx:id="engineColumn" text="Broj motora" prefWidth="90"/>
+                        <TableColumn fx:id="registrationColumn" text="Broj registracije" prefWidth="110"/>
+                        <TableColumn fx:id="roleColumn" text="Državno plovilo" prefWidth="100"/>
+                        <TableColumn fx:id="sirenColumn" text="Sirena" prefWidth="60"/>
+                    </columns>
+                </TableView>
+
+                <VBox fx:id="photoCard" spacing="10" alignment="TOP_CENTER" styleClass="card"
+                      HBox.hgrow="NEVER" prefWidth="320" minWidth="320" maxWidth="320" minHeight="240">
+                    <Label text="Slika" styleClass="section-label"/>
+                    <ImageView fx:id="photoPreview" preserveRatio="true"/>
+                    <Label fx:id="photoPreviewLabel" text="Nema odabranog plovila" styleClass="subtle-label" wrapText="true" alignment="CENTER"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label fx:id="statusLabel" styleClass="subtle-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="editButton" text="Izmijeni" styleClass="secondary-button" onAction="#onEdit" disable="true"/>
+                <Button fx:id="deleteButton" text="Ukloni" styleClass="danger-button" onAction="#onDelete" disable="true"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <padding>
+                <Insets top="0" right="24" bottom="24" left="24"/>
+            </padding>
+            <Button fx:id="startClientButton" text="Započni klijent simulaciju" styleClass="primary-button" onAction="#onStartClient"/>
+        </HBox>
+    </bottom>
+</BorderPane>

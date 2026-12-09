@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.client.ClientMainController"
+            prefWidth="1240" prefHeight="780">
+    <top>
+        <VBox styleClass="app-header">
+            <Label text="Simulacija luke -- Klijent" styleClass="app-title"/>
+            <Label text="Uživo prikaz stanja svih terminala i kanala. Pozicionirajte miš preko broda za više detalja." styleClass="app-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="0" right="12" bottom="12" left="24"/>
+            </BorderPane.margin>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="8" right="8" bottom="0" left="8"/>
+                </padding>
+                <CheckBox fx:id="showAllTerminalsCheck" text="Prikaži sve terminale" selected="true"/>
+                <Label text="Prikaži terminal:"/>
+                <ComboBox fx:id="viewTerminalCombo" prefWidth="120"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="form-scroll" VBox.vgrow="ALWAYS">
+                <VBox fx:id="terminalsContainer" spacing="18">
+                    <padding>
+                        <Insets top="8" right="8" bottom="8" left="8"/>
+                    </padding>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="14" styleClass="card" prefWidth="340" minWidth="340" maxWidth="340" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="0" right="24" bottom="12" left="0"/>
+            </BorderPane.margin>
+
+            <Label text="Dodaj plovilo" styleClass="section-label"/>
+            <Label text="Ulazi na ulaz luke i traži slobodan dok za vezanje." styleClass="subtle-label" wrapText="true"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <ComboBox fx:id="addShipTypeCombo" prefWidth="150"/>
+            </HBox>
+            <Button fx:id="addShipButton" text="Dodaj plovilo" styleClass="primary-button" onAction="#onAddShip" maxWidth="Infinity"/>
+            <Label fx:id="addShipStatusLabel" styleClass="subtle-label" wrapText="true"/>
+
+            <Separator/>
+
+            <Label text="Račun" styleClass="section-label"/>
+            <TableView fx:id="billingTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="billingNameColumn" text="Plovilo" prefWidth="130"/>
+                    <TableColumn fx:id="billingImoColumn" text="IMO" prefWidth="80"/>
+                    <TableColumn fx:id="billingFeeColumn" text="Tarifa (KM)" prefWidth="80"/>
+                </columns>
+            </TableView>
+            <Label fx:id="totalFeesLabel" text="Ukupan prihod: 0.00 KM" styleClass="subtle-label"/>
+
+            <Separator/>
+
+            <Label fx:id="incidentSummaryLabel" text="Broj incidenata: 0" styleClass="subtle-label" wrapText="true"/>
+
+            <Separator/>
+
+            <Label fx:id="statusSummaryLabel" styleClass="subtle-label" wrapText="true"/>
+        </VBox>
+    </right>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <padding>
+                <Insets top="0" right="24" bottom="24" left="24"/>
+            </padding>
+            <Button text="Exportuj račun kao CSV" styleClass="secondary-button" onAction="#onExportCsv"/>
+            <Button fx:id="finishButton" text="Završi &amp; sačuvaj" styleClass="danger-button" onAction="#onFinish" disable="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>

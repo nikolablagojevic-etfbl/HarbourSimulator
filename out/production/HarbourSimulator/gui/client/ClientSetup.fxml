@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="gui.client.ClientSetupController"
+      styleClass="card" spacing="12" prefWidth="380">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label text="Započni klijentsku simulaciju" styleClass="app-title"/>
+    <Label text="Postojeći brodovi su raspoređeni po dokovima terminala određenih u admin panelu; ukoliko je broj plovila na terminalu manji od unesenog minimuma, terminali će biti nadopunjeni proizvoljnim plovilima." styleClass="app-subtitle" wrapText="true"/>
+
+    <VBox spacing="4">
+        <Label text="Najmanji broj plovila po terminalu" styleClass="subtle-label"/>
+        <TextField fx:id="minPerTerminalField" text="5"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Sekundi po simuliranom satu" styleClass="subtle-label"/>
+        <TextField fx:id="secondsPerHourField"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Šansa za incidentom (%)" styleClass="subtle-label"/>
+        <TextField fx:id="collisionChanceField"/>
+        <Label text="Po specifikaciji je vrijednost 2%. Podignite je da se brže uoči incident." styleClass="app-subtitle" wrapText="true"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Odustani" styleClass="secondary-button" onAction="#onCancel"/>
+        <Button text="Započni simulaciju" styleClass="primary-button" onAction="#onStart"/>
+    </HBox>
+</VBox>
